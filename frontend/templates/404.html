@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | Greenary{% endblock %}
+
+{% block content %}
+
+<section class="error-section">
+
+    <div class="container">
+
+        <div class="error-content">
+
+            <div class="error-illustration">
+                <span>🌱</span>
+                <h1>404</h1>
+            </div>
+
+            <span class="section-tag">OOPS! PAGE NOT FOUND</span>
+
+            <h2>This Page Hasn't Grown Yet!</h2>
+
+            <p>
+                Sorry, the page you are looking for may have been moved,
+                deleted, or is temporarily unavailable.
+            </p>
+
+            <div class="error-buttons">
+
+                <a href="{{ url_for('home') }}" class="btn btn-primary">
+                    Back to Home
+                </a>
+
+                <a href="{{ url_for('plants.plants_page') }}" class="btn btn-outline">
+                    Explore Plants
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

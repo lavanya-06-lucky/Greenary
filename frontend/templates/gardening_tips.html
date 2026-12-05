@@ -1,0 +1,153 @@
+
+{% extends "base.html" %}
+
+{% block title %}Gardening Tips | Greenary{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span>LEARN AND GROW</span>
+        <h1>Gardening Tips & Ideas</h1>
+        <p>Simple gardening knowledge to help you grow a beautiful garden.</p>
+    </div>
+</section>
+
+<section class="tips-intro section-padding">
+    <div class="container tips-intro-grid">
+
+        <div>
+            <span class="section-tag">GARDENING FOR EVERYONE</span>
+            <h2>Little Gardening Tips Make A Big Difference.</h2>
+            <p>
+                Gardening becomes easier when you understand your plants.
+                Start with simple practices, observe their growth, and
+                enjoy creating your own green space.
+            </p>
+        </div>
+
+        <div class="tips-intro-image">
+            <img
+                src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=900"
+                alt="Beautiful garden with green plants"
+            >
+        </div>
+
+    </div>
+</section>
+
+<section class="tips-section section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>GARDENING KNOWLEDGE</span>
+            <h2>Useful Tips For Plant Lovers</h2>
+            <p>Explore simple ideas for everyday gardening.</p>
+        </div>
+
+        <div class="tips-grid">
+
+            <article class="tip-card">
+                <div class="tip-image">
+                    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700" alt="Gardening tools and plants">
+                </div>
+                <div class="tip-content">
+                    <span>BEGINNER GUIDE</span>
+                    <h3>Start Your First Garden</h3>
+                    <p>Begin with easy-to-grow plants, suitable containers, and quality potting soil.</p>
+                </div>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-image">
+                    <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=700" alt="Indoor houseplants">
+                </div>
+                <div class="tip-content">
+                    <span>INDOOR GARDENING</span>
+                    <h3>Grow Plants Indoors</h3>
+                    <p>Choose plants according to available light and keep them in suitable locations.</p>
+                </div>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-image">
+                    <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=700" alt="Outdoor garden">
+                </div>
+                <div class="tip-content">
+                    <span>OUTDOOR GARDENING</span>
+                    <h3>Create An Outdoor Garden</h3>
+                    <p>Plan your garden space based on sunlight, drainage, and plant requirements.</p>
+                </div>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-image">
+                    <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?w=700" alt="Plant watering">
+                </div>
+                <div class="tip-content">
+                    <span>WATERING TIPS</span>
+                    <h3>Water Plants Correctly</h3>
+                    <p>Check soil moisture and water according to each plant's individual needs.</p>
+                </div>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-image">
+                    <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=700" alt="Plant soil">
+                </div>
+                <div class="tip-content">
+                    <span>SOIL CARE</span>
+                    <h3>Choose The Right Soil</h3>
+                    <p>Use suitable soil mixtures that support roots and provide good drainage.</p>
+                </div>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-image">
+                    <img
+                        src="{{ url_for('static', filename='images/plants/monstera.png') }}"
+                        alt="Healthy green plant leaves"
+                    >
+                </div>
+                <div class="tip-content">
+                    <span>PLANT HEALTH</span>
+                    <h3>Observe Your Plants</h3>
+                    <p>Look for unusual leaf spots, pests, yellowing, or changes in growth.</p>
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="tips-checklist section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>DAILY GARDEN HABITS</span>
+            <h2>Your Gardening Checklist</h2>
+            <p>Use this simple checklist while caring for your garden.</p>
+        </div>
+
+        <div class="checklist-box">
+
+            <label><input type="checkbox"> Observe leaves and stems</label>
+            <label><input type="checkbox"> Check soil moisture</label>
+            <label><input type="checkbox"> Remove dry leaves</label>
+            <label><input type="checkbox"> Check for pests</label>
+            <label><input type="checkbox"> Check sunlight conditions</label>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="home-quote">
+    <div class="container">
+        <h2>Gardening Is The Art That Uses Flowers And Plants As Paint.</h2>
+        <p>KEEP LEARNING. KEEP GROWING.</p>
+    </div>
+</section>
+
+{% endblock %}

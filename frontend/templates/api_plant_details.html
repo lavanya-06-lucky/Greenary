@@ -1,0 +1,229 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ plant.common_name or 'Plant Details' }} | Greenary{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span>GREENARY PLANT DISCOVERY</span>
+        <h1>Plant Information</h1>
+        <p>Discover everything about this beautiful plant.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+
+        {% set plant_image = plant.default_image or {} %}
+        {% set image_url = plant_image.original_url or plant_image.regular_url or plant_image.medium_url or plant_image.small_url or plant_image.thumbnail %}
+
+        <div class="details-layout">
+
+            <!-- IMAGE -->
+            <div class="details-image">
+
+                {% if image_url %}
+                    <img
+                        src="{{ image_url }}"
+                        alt="{{ plant.common_name or 'Plant' }}"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div class="image-unavailable" style="display:none;">
+                        <span>🌿</span>
+                        <p>Image not available</p>
+                    </div>
+                {% else %}
+                    <div class="image-unavailable">
+                        <span>🌿</span>
+                        <p>Image not available</p>
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <!-- BASIC DETAILS -->
+            <div class="details-content">
+
+                <span class="section-tag">PLANT INFORMATION</span>
+
+                <h1>{{ plant.common_name or 'Unknown Plant' }}</h1>
+
+                {% if plant.scientific_name %}
+                <p>
+                    <strong>Scientific Name:</strong>
+                    <i>{{ plant.scientific_name | join(', ') if plant.scientific_name is iterable and plant.scientific_name is not string else plant.scientific_name }}</i>
+                </p>
+                {% endif %}
+
+                {% if plant.family %}
+                <p><strong>Family:</strong> {{ plant.family }}</p>
+                {% endif %}
+
+                {% if plant.type %}
+                <p><strong>Plant Type:</strong> {{ plant.type }}</p>
+                {% endif %}
+
+                {% if plant.cycle %}
+                <p><strong>Life Cycle:</strong> {{ plant.cycle }}</p>
+                {% endif %}
+
+                {% if plant.origin %}
+                <p>
+                    <strong>Origin:</strong>
+                    {{ plant.origin | join(', ') if plant.origin is iterable and plant.origin is not string else plant.origin }}
+                </p>
+                {% endif %}
+
+                {% if plant.description %}
+                <h3>About This Plant</h3>
+                <p>{{ plant.description }}</p>
+                {% endif %}
+
+                <p class="information-source">
+                    <strong>Information Source:</strong> Perenual
+                </p>
+
+                <a href="{{ url_for('plants.plants_page') }}"
+                   class="btn btn-primary">
+                    ← Back to Plants
+                </a>
+
+            </div>
+        </div>
+
+        <!-- CARE GUIDE -->
+        <div class="care-section">
+
+            <span class="section-tag">PLANT CARE GUIDE</span>
+            <h2>How to Care for This Plant</h2>
+
+            <div class="plant-grid">
+
+                {% if plant.watering %}
+                <article class="plant-card">
+                    <div class="plant-card-content">
+                        <h3>💧 Watering</h3>
+                        <p>{{ plant.watering }}</p>
+                    </div>
+                </article>
+                {% endif %}
+
+                {% if plant.sunlight %}
+                <article class="plant-card">
+                    <div class="plant-card-content">
+                        <h3>☀️ Sunlight</h3>
+                        <p>{{ plant.sunlight | join(', ') if plant.sunlight is iterable and plant.sunlight is not string else plant.sunlight }}</p>
+                    </div>
+                </article>
+                {% endif %}
+
+                {% if plant.maintenance %}
+                <article class="plant-card">
+                    <div class="plant-card-content">
+                        <h3>🌿 Maintenance</h3>
+                        <p>{{ plant.maintenance }}</p>
+                    </div>
+                </article>
+                {% endif %}
+
+                {% if plant.propagation %}
+                <article class="plant-card">
+                    <div class="plant-card-content">
+                        <h3>🪴 Propagation</h3>
+                        <p>{{ plant.propagation | join(', ') if plant.propagation is iterable and plant.propagation is not string else plant.propagation }}</p>
+                    </div>
+                </article>
+                {% endif %}
+
+                {% if not plant.watering and not plant.sunlight and not plant.maintenance and not plant.propagation %}
+                <p>Care information is currently unavailable for this plant.</p>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+.details-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    align-items: start;
+}
+
+.details-image {
+    width: 100%;
+    min-height: 320px;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #f0f5ed;
+}
+
+.details-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.image-unavailable {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #52734d;
+    background: #f0f5ed;
+    text-align: center;
+}
+
+.image-unavailable span {
+    font-size: 65px;
+}
+
+.image-unavailable p {
+    font-size: 16px;
+    margin: 0;
+}
+
+.details-content h1 {
+    margin: 15px 0;
+}
+
+.details-content p {
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.details-content h3 {
+    margin-top: 25px;
+}
+
+.information-source {
+    margin-top: 20px;
+}
+
+.care-section {
+    margin-top: 55px;
+}
+
+.care-section h2 {
+    margin: 12px 0 25px;
+}
+
+@media (max-width: 600px) {
+    .details-image {
+        height: 320px;
+    }
+}
+</style>
+
+{% endblock %}

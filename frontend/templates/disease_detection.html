@@ -1,0 +1,874 @@
+
+{% extends "base.html" %}
+
+{% block title %}Plant Disease Detection | Greenary{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =========================
+   PAGE BANNER
+========================= */
+
+.page-banner {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.page-banner span {
+    color: #72a77a;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.page-banner h1 {
+    color: #245432;
+    margin: 12px 0;
+}
+
+/* =========================
+   INTRO SECTION
+========================= */
+
+.disease-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.disease-intro-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading span {
+    color: #4b9459;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   UPLOAD CARD
+========================= */
+
+.upload-card {
+    max-width: 950px;
+    margin: auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.disease-photo-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.photo-option {
+    text-align: center;
+    padding: 25px;
+    background: #f4faf3;
+    border: 1px solid #e1eddf;
+    border-radius: 15px;
+}
+
+.photo-option-icon {
+    font-size: 38px;
+}
+
+.photo-option h3 {
+    color: #285b35;
+    margin: 12px 0;
+}
+
+.photo-option p {
+    color: #666;
+    margin-bottom: 18px;
+}
+
+/* =========================
+   CAMERA
+========================= */
+
+.live-camera-area {
+    display: none;
+    margin: 25px 0;
+    text-align: center;
+}
+
+#cameraVideo {
+    width: 100%;
+    max-width: 550px;
+    border-radius: 12px;
+    background: #111;
+}
+
+.camera-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   IMAGE PREVIEW
+========================= */
+
+.image-preview {
+    display: none;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 14px;
+}
+
+.upload-submit {
+    display: block;
+    margin: 20px auto;
+}
+
+.upload-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================
+   AI RESULT SECTION
+========================= */
+
+.prediction-result {
+    margin-top: 40px;
+    padding: 28px;
+    background: #f2f8f1;
+    border-radius: 18px;
+    border: 1px solid #dcebd9;
+}
+
+.result-heading {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dcebd9;
+}
+
+.result-heading span {
+    color: #34804a;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.result-heading h2 {
+    color: #245432;
+    margin: 10px 0;
+    font-size: 27px;
+}
+
+.result-heading p {
+    color: #666;
+}
+
+/* RESULT CARDS */
+
+.ai-result-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ai-result-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 13px;
+    border: 1px solid #e2ecdf;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.ai-result-card h3 {
+    color: #347b43;
+    font-size: 18px;
+    margin-bottom: 13px;
+    line-height: 1.5;
+}
+
+.ai-result-card ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.ai-result-card li {
+    color: #444;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   HOW IT WORKS
+========================= */
+
+.disease-steps .service-card {
+    border-radius: 15px;
+}
+
+/* =========================
+   DISCLAIMER
+========================= */
+
+.disease-note {
+    padding: 25px 15px;
+    background: #f4f8f0;
+}
+
+.disease-note p {
+    color: #555;
+    line-height: 1.8;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media(max-width: 768px) {
+
+    .disease-intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .disease-photo-options {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-result-content {
+        grid-template-columns: 1fr;
+    }
+
+    .upload-card {
+        padding: 17px;
+    }
+
+    .prediction-result {
+        padding: 17px;
+    }
+
+    .result-heading h2 {
+        font-size: 22px;
+    }
+
+    .disease-intro-image img {
+        height: 250px;
+    }
+}
+
+</style>
+
+
+<!-- =========================
+     PAGE BANNER
+========================= -->
+
+<section class="page-banner">
+    <div class="container">
+
+        <span>AI POWERED PLANT HEALTH</span>
+
+        <h1>Plant Disease Detection</h1>
+
+        <p>
+            Detect plant diseases and get smart plant care recommendations.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- =========================
+     DISEASE INTRO
+========================= -->
+
+<section class="disease-intro section-padding">
+
+    <div class="container disease-intro-grid">
+
+        <div>
+
+            <span class="section-tag">SMART PLANT CARE</span>
+
+            <h2>Keep Your Plants Healthy With Early Detection.</h2>
+
+            <p>
+                Plant leaves can show visible signs of diseases.
+                Identifying these symptoms early can help you take
+                appropriate care of your plants.
+            </p>
+
+            <p>
+                Upload a clear image or capture a live photo of your plant leaf.
+            </p>
+
+        </div>
+
+        <div class="disease-intro-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900"
+                alt="Healthy green plant leaves">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     DISEASE DETECTION
+========================= -->
+
+<section class="disease-upload-section section-padding">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>CHECK YOUR PLANT</span>
+
+            <h2>Upload or Capture Plant Image</h2>
+
+            <p>
+                Choose an image from your device or take a live photo.
+            </p>
+
+        </div>
+
+
+        <div class="upload-card">
+
+
+            <!-- PHOTO OPTIONS -->
+
+            <div class="disease-photo-options">
+
+
+                <!-- UPLOAD -->
+
+                <div class="photo-option">
+
+                    <div class="photo-option-icon">📁</div>
+
+                    <h3>Upload Image</h3>
+
+                    <p>
+                        Select a plant leaf image from your device.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="uploadLeafButton">
+
+                        Upload from Device
+
+                    </button>
+
+                </div>
+
+
+                <!-- CAMERA -->
+
+                <div class="photo-option">
+
+                    <div class="photo-option-icon">📷</div>
+
+                    <h3>Live Camera</h3>
+
+                    <p>
+                        Open your camera and capture a plant leaf.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="openCameraButton">
+
+                        Open Camera
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- DETECTION FORM -->
+
+            <form
+                action="{{ url_for('disease.predict_disease') }}"
+                method="POST"
+                enctype="multipart/form-data"
+                id="disease-form">
+
+
+                <input
+                    type="file"
+                    name="leaf_image"
+                    id="leaf-image"
+                    accept=".jpg,.jpeg,.png"
+                    hidden
+                    required>
+
+
+                <!-- CAMERA AREA -->
+
+                <div
+                    class="live-camera-area"
+                    id="liveCameraArea">
+
+                    <video
+                        id="cameraVideo"
+                        autoplay
+                        playsinline>
+                    </video>
+
+                    <div class="camera-buttons">
+
+                        <button
+                            type="button"
+                            id="capturePhotoButton"
+                            class="btn btn-primary">
+
+                            📸 Capture Photo
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="closeCameraButton"
+                            class="btn btn-secondary">
+
+                            Close Camera
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- IMAGE PREVIEW -->
+
+                <div
+                    class="image-preview"
+                    id="image-preview">
+
+                    <img
+                        id="preview-image"
+                        src=""
+                        alt="Selected plant leaf preview">
+
+                </div>
+
+
+                <!-- DETECT BUTTON -->
+
+                <button
+                    type="submit"
+                    class="btn btn-primary upload-submit"
+                    id="detectButton"
+                    disabled>
+
+                    Detect Plant Disease
+
+                </button>
+
+
+            </form>
+
+
+            <canvas id="cameraCanvas" hidden></canvas>
+
+
+            <!-- =========================
+                 AI DETECTION RESULT
+            ========================= -->
+
+            {% if prediction %}
+
+            <div class="prediction-result">
+
+                <div class="result-heading">
+
+                    <span>🌿 GREENARY AI ANALYSIS</span>
+
+                    <h2>Plant Detection Result</h2>
+
+                    <p>{{ prediction }}</p>
+
+                </div>
+
+
+                {% if recommendation %}
+
+                <div class="ai-result-content">
+
+                    {{ recommendation | safe }}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     HOW IT WORKS
+========================= -->
+
+<section class="disease-steps section-padding">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>HOW IT WORKS</span>
+
+            <h2>Three Simple Steps</h2>
+
+        </div>
+
+
+        <div class="service-grid">
+
+
+            <div class="service-card">
+
+                <div class="service-icon">📷</div>
+
+                <h3>Step 01</h3>
+
+                <p>
+                    Upload an image or capture a live photo of the affected leaf.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">🤖</div>
+
+                <h3>Step 02</h3>
+
+                <p>
+                    Gemini AI analyzes the plant image and visible symptoms.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">🌱</div>
+
+                <h3>Step 03</h3>
+
+                <p>
+                    Review the result and follow suitable plant care guidance.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     DISCLAIMER
+========================= -->
+
+<section class="disease-note">
+
+    <div class="container">
+
+        <p>
+
+            <strong>Note:</strong>
+
+            AI suggestions are based on visible image symptoms
+            and may not identify every plant disease correctly.
+            Consult a plant specialist when symptoms are serious or unclear.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FLOATING AI ASSISTANT
+========================= -->
+
+<div class="ai-floating-widget">
+
+
+    <button
+        type="button"
+        id="aiAssistantButton"
+        class="ai-assistant-button">
+
+        🌱 AI Assistant
+
+    </button>
+
+
+    <div
+        class="ai-chat-popup"
+        id="aiChatPopup">
+
+
+        <!-- CHAT HEADER -->
+
+        <div class="ai-popup-header">
+
+            <div class="ai-profile">
+
+                <div class="ai-avatar">🌿</div>
+
+                <div>
+
+                    <h3>Greenary AI</h3>
+
+                    <span>Plant Care Assistant</span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="closeAiChat"
+                class="close-ai-chat">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <!-- LANGUAGE -->
+
+        <div class="ai-language-row">
+
+            <label for="chatLanguage">Language</label>
+
+            <select id="chatLanguage">
+
+                <option value="en">English</option>
+
+                <option value="te">తెలుగు</option>
+
+                <option value="hi">हिन्दी</option>
+
+                <option value="mixed">Telugu + English</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- CHAT MESSAGES -->
+
+        <div
+            class="chat-messages"
+            id="chatMessages">
+
+            <div class="message bot-message">
+
+                <div class="message-avatar">🌿</div>
+
+                <div class="message-content">
+
+                    <p>
+                        Hello! Welcome to Greenary Plant Assistant. 🌱
+                    </p>
+
+                    <p>
+                        Ask me about plant diseases, yellow leaves,
+                        watering, sunlight, soil and fertilizers.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK QUESTIONS -->
+
+        <div class="quick-questions">
+
+            <p>Quick questions</p>
+
+
+            <button
+                type="button"
+                class="quick-btn"
+                data-question="Why are my plant leaves turning yellow?">
+
+                🍃 Yellow leaves
+
+            </button>
+
+
+            <button
+                type="button"
+                class="quick-btn"
+                data-question="How often should I water my plants?">
+
+                💧 Watering
+
+            </button>
+
+
+            <button
+                type="button"
+                class="quick-btn"
+                data-question="How can I identify plant diseases?">
+
+                🦠 Plant diseases
+
+            </button>
+
+        </div>
+
+
+        <!-- CHAT IMAGE PREVIEW -->
+
+        <div
+            id="imagePreview"
+            class="ai-image-preview">
+        </div>
+
+
+        <!-- CHAT INPUT -->
+
+        <div class="chat-input-area">
+
+
+            <button
+                type="button"
+                class="chat-tool-btn"
+                id="voiceInputBtn"
+                title="Speak your question">
+
+                🎤
+
+            </button>
+
+
+            <textarea
+                id="chatInput"
+                placeholder="Ask about your plants..."
+                rows="1">
+            </textarea>
+
+
+            <button
+                type="button"
+                class="send-btn"
+                id="sendMessageBtn">
+
+                ➤
+
+            </button>
+
+        </div>
+
+
+        <!-- VOICE STATUS -->
+
+        <div
+            class="voice-status"
+            id="voiceStatus">
+
+            Type or speak your gardening question.
+
+        </div>
+
+
+        <!-- CHAT FOOTER -->
+
+        <div class="ai-chat-footer">
+
+            <span>🌱 Growing better gardens</span>
+
+            <button
+                type="button"
+                id="speakToggle">
+
+                🔊 Voice ON
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/chatbot.css') }}">
+
+<script src="{{ url_for('static', filename='js/disease.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+{% endblock %}

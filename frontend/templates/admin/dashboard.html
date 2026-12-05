@@ -1,0 +1,188 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Greenary{% endblock %}
+
+{% block content %}
+
+<section class="admin-section">
+
+    <div class="container">
+
+        <div class="admin-heading">
+            <div>
+                <span class="section-tag">GREENARY ADMIN PANEL</span>
+                <h1>Dashboard</h1>
+                <p>Welcome to your gardening website management panel.</p>
+            </div>
+
+            <span class="admin-welcome">🌿 Admin Panel</span>
+        </div>
+
+
+        <div class="admin-stats-grid">
+
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon">👥</div>
+                <span>Total Users</span>
+                <h2>{{ total_users|default(0) }}</h2>
+                <p>Registered accounts</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon">🪴</div>
+                <span>Total Plants</span>
+                <h2>{{ total_plants|default(0) }}</h2>
+                <p>Plants in catalogue</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon">🛍️</div>
+                <span>Total Products</span>
+                <h2>{{ total_products|default(0) }}</h2>
+                <p>Shop products</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="admin-stat-icon">📦</div>
+                <span>Total Orders</span>
+                <h2>{{ total_orders|default(0) }}</h2>
+                <p>Customer orders</p>
+            </div>
+
+        </div>
+
+
+        <div class="admin-content-grid">
+
+            <div class="admin-panel-card">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Recent Orders</h2>
+                        <p>Latest customer purchases</p>
+                    </div>
+
+                    <a href="{{ url_for('admin.manage_orders') }}">
+                        View All →
+                    </a>
+                </div>
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for order in recent_orders %}
+
+                            <tr>
+                                <td>#{{ order.id }}</td>
+                                <td>{{ order.user.name }}</td>
+                                <td>₹{{ "%.2f"|format(order.total_amount) }}</td>
+                                <td>
+                                    <span class="admin-order-status">
+                                        {{ order.status }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="4" class="admin-empty-cell">
+                                    No orders available yet.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-panel-card">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Manage your website</p>
+                    </div>
+                </div>
+
+                <div class="admin-quick-actions">
+
+                    <a href="{{ url_for('admin.manage_plants') }}">
+                        <span>🪴</span>
+                        <div>
+                            <strong>Manage Plants</strong>
+                            <small>Add, edit and delete plants</small>
+                        </div>
+                        <span class="admin-action-arrow">→</span>
+                    </a>
+
+                    <a href="{{ url_for('admin.manage_products') }}">
+                        <span>🛍️</span>
+                        <div>
+                            <strong>Manage Products</strong>
+                            <small>Manage shop products</small>
+                        </div>
+                        <span class="admin-action-arrow">→</span>
+                    </a>
+
+                    <a href="{{ url_for('admin.manage_orders') }}">
+                        <span>📦</span>
+                        <div>
+                            <strong>Manage Orders</strong>
+                            <small>View customer orders</small>
+                        </div>
+                        <span class="admin-action-arrow">→</span>
+                    </a>
+
+                    <a href="{{ url_for('admin.manage_messages') }}">
+                        <span>✉️</span>
+                        <div>
+                            <strong>Contact Messages</strong>
+                            <small>View customer enquiries</small>
+                        </div>
+                        <span class="admin-action-arrow">→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-bottom-banner">
+            <div>
+                <span>🌱 GREENARY MANAGEMENT</span>
+                <h2>Grow a Better Gardening Experience</h2>
+                <p>Manage your plants, products and customer orders from one place.</p>
+            </div>
+
+            <a href="{{ url_for('home') }}" class="btn btn-light">
+                Visit Website →
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

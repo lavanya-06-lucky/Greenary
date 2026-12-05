@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+
+{% block title %}About Us | Greenary{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span>ABOUT GREENARY</span>
+        <h1>Growing A Greener Tomorrow</h1>
+        <p>Discover our passion for plants, nature, and sustainable living.</p>
+    </div>
+</section>
+
+
+<section class="about-section section-padding">
+    <div class="container about-grid">
+
+        <div class="about-image">
+            <img
+                src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900"
+                alt="Beautiful green garden"
+            >
+        </div>
+
+        <div class="about-content">
+            <span class="section-tag">OUR STORY</span>
+
+            <h2>We Believe Every Home Deserves A Little Green.</h2>
+
+            <p>
+                Greenary is a gardening platform created for people who
+                love plants and want to bring nature closer to their lives.
+            </p>
+
+            <p>
+                Our goal is to make gardening simple and enjoyable.
+                Whether you are a beginner or an experienced gardener,
+                Greenary helps you explore plants, understand their needs,
+                and take better care of your garden.
+            </p>
+
+            <a href="{{ url_for('plants.plants_page') }}" class="btn btn-primary">
+                Explore Plants
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="about-values section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>WHAT WE STAND FOR</span>
+            <h2>Our Mission & Values</h2>
+            <p>Small steps towards a greener and healthier world.</p>
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <div class="service-icon">🌿</div>
+                <h3>Our Mission</h3>
+                <p>
+                    To make gardening knowledge accessible and help
+                    everyone grow healthy plants.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🌍</div>
+                <h3>Our Vision</h3>
+                <p>
+                    To encourage greener homes and a stronger connection
+                    between people and nature.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💚</div>
+                <h3>Our Values</h3>
+                <p>
+                    We value sustainability, learning, creativity,
+                    and care for the environment.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🌱</div>
+                <h3>Our Promise</h3>
+                <p>
+                    To provide useful gardening information and a
+                    simple experience for plant lovers.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="home-quote">
+    <div class="container">
+        <h2>Grow Plants. Grow Happiness.</h2>
+        <p>EVERY LEAF MAKES A DIFFERENCE</p>
+    </div>
+</section>
+
+{% endblock %}

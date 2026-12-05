@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Product | Greenary Admin{% endblock %}
+
+{% block content %}
+
+<section class="admin-section">
+
+    <div class="container">
+
+        <div class="admin-heading">
+
+            <div>
+                <span class="section-tag">PRODUCT MANAGEMENT</span>
+                <h1>Add New Product</h1>
+                <p>Add a new gardening product to your online shop.</p>
+            </div>
+
+            <a href="{{ url_for('admin.manage_products') }}"
+               class="btn btn-outline">
+                ← Back to Products
+            </a>
+
+        </div>
+
+
+        <div class="admin-form-card">
+
+            <div class="admin-form-title">
+                <span>🛍️</span>
+
+                <div>
+                    <h2>Product Information</h2>
+                    <p>Enter the product details below.</p>
+                </div>
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('admin.add_product') }}"
+                  enctype="multipart/form-data"
+                  class="admin-data-form">
+
+                <div class="admin-form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Product Name *</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Example: Ceramic Plant Pot"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="category">Product Category *</label>
+
+                        <select id="category" name="category" required>
+
+                            <option value="">Select Category</option>
+                            <option value="Pots">Pots</option>
+                            <option value="Tools">Gardening Tools</option>
+                            <option value="Seeds">Seeds</option>
+                            <option value="Soil">Soil and Fertilizers</option>
+                            <option value="Accessories">Accessories</option>
+
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="price">Price (₹) *</label>
+
+                        <input
+                            type="number"
+                            id="price"
+                            name="price"
+                            placeholder="Enter product price"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="stock">Available Stock *</label>
+
+                        <input
+                            type="number"
+                            id="stock"
+                            name="stock"
+                            placeholder="Enter stock quantity"
+                            min="0"
+                            step="1"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group admin-full-width">
+                        <label for="description">Product Description *</label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="5"
+                            placeholder="Describe the product and its features..."
+                            required
+                        ></textarea>
+                    </div>
+
+
+                    <div class="form-group admin-full-width">
+                        <label for="image">Product Image</label>
+
+                        <input
+                            type="file"
+                            id="image"
+                            name="image"
+                            accept=".jpg,.jpeg,.png,.webp"
+                        >
+
+                        <small class="admin-input-help">
+                            Allowed formats: JPG, JPEG, PNG and WEBP.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="admin-form-actions">
+
+                    <a href="{{ url_for('admin.manage_products') }}"
+                       class="btn btn-outline">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Product
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

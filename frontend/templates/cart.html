@@ -1,0 +1,217 @@
+
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart | Greenary{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span>YOUR GARDEN SHOPPING</span>
+        <h1>My Shopping Cart</h1>
+        <p>Review your selected gardening essentials.</p>
+    </div>
+</section>
+
+<section class="cart-section section-padding">
+    <div class="container">
+
+        <div class="cart-heading">
+            <h2>Your Cart Items</h2>
+
+            <a href="{{ url_for('shop.shop_page') }}">
+                ← Continue Shopping
+            </a>
+        </div>
+
+        {% if cart_items %}
+
+        <div class="cart-layout">
+
+            <!-- CART ITEMS -->
+            <div class="cart-items">
+
+                {% for item in cart_items %}
+
+                <div class="cart-item">
+
+                    <div class="cart-item-image">
+
+                        {% if item.product.image %}
+                        <img
+                            src="{{ url_for('static', filename='images/' + item.product.image) }}"
+                            alt="{{ item.product.name }}"
+                        >
+                        {% else %}
+                        <img
+                            src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=500"
+                            alt="{{ item.product.name }}"
+                        >
+                        {% endif %}
+
+                    </div>
+
+                    <div class="cart-item-details">
+
+                        <span>{{ item.product.category }}</span>
+
+                        <h3>{{ item.product.name }}</h3>
+
+                        <p>
+                            Price:
+                            ₹{{ "%.2f"|format(item.product.price) }}
+                        </p>
+
+                        <p>
+                            Quantity: {{ item.quantity }}
+                        </p>
+
+                        <strong>
+                            Subtotal:
+                            ₹{{ "%.2f"|format(item.subtotal) }}
+                        </strong>
+
+                        <!-- REMOVE BUTTON -->
+                        <form
+                            method="POST"
+                            action="{{ url_for('shop.remove_from_cart', product_id=item.product.id) }}"
+                        >
+                            <button
+                                type="submit"
+                                class="remove-cart-btn"
+                            >
+                                🗑 Remove
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- ORDER SUMMARY -->
+            <div class="cart-summary"
+                 style="
+                    display:block !important;
+                    visibility:visible !important;
+                    opacity:1 !important;
+                    position:relative;
+                    z-index:5;
+                    background:#ffffff;
+                    padding:25px;
+                    border-radius:15px;
+                 ">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Total Items</span>
+                    <strong>{{ total_items }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong>
+                        ₹{{ "%.2f"|format(total_amount) }}
+                    </strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <strong>Calculated at checkout</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total Amount</span>
+                    <strong>
+                        ₹{{ "%.2f"|format(total_amount) }}
+                    </strong>
+                </div>
+
+                <!-- CHECKOUT BUTTON -->
+                <div style="
+                    display:block !important;
+                    width:100%;
+                    margin-top:25px;
+                    text-align:center;
+                ">
+
+                    <a
+                        href="{{ url_for('shop.checkout_page') }}"
+                        style="
+                            display:block !important;
+                            visibility:visible !important;
+                            opacity:1 !important;
+                            background:#287a46;
+                            color:white !important;
+                            padding:16px 12px;
+                            border-radius:8px;
+                            text-decoration:none !important;
+                            font-size:16px;
+                            font-weight:bold;
+                            width:100%;
+                            box-sizing:border-box;
+                            position:relative;
+                            z-index:10;
+                        "
+                    >
+                        Proceed to Checkout →
+                    </a>
+
+                </div>
+
+                <a
+                    href="{{ url_for('shop.shop_page') }}"
+                    class="continue-shopping"
+                    style="
+                        display:block;
+                        text-align:center;
+                        margin-top:18px;
+                    "
+                >
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY CART -->
+        <div class="empty-cart">
+
+            <div class="empty-cart-icon">🛒</div>
+
+            <h2>Your Cart is Empty!</h2>
+
+            <p>
+                You haven't added any gardening products yet.
+                Explore our collection and find something you love.
+            </p>
+
+            <a
+                href="{{ url_for('shop.shop_page') }}"
+                class="btn btn-primary"
+            >
+                Explore Products
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+</section>
+<div style="padding:30px; text-align:center;">
+    <a href="{{ url_for('shop.checkout_page') }}"
+       style="background:green; color:white; padding:18px 30px;
+       display:inline-block; text-decoration:none; border-radius:8px;">
+        PROCEED TO CHECKOUT
+    </a>
+</div>
+
+{% endblock %}

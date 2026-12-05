@@ -1,0 +1,385 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Greenary{% endblock %}
+
+{% block content %}
+
+<style>
+/* CLICKABLE FLOATING CARD */
+a.hero-floating-card {
+    display: block;
+    text-decoration: none !important;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+a.hero-floating-card:hover {
+    transform: translateY(-6px);
+}
+
+a.hero-floating-card span,
+a.hero-floating-card h3,
+a.hero-floating-card p {
+    text-decoration: none !important;
+}
+
+a.hero-floating-card h3,
+a.hero-floating-card p {
+    color: inherit;
+}
+
+a.hero-floating-card:focus-visible {
+    outline: 3px solid #397b3b;
+    outline-offset: 5px;
+}
+</style>
+
+<!-- PREMIUM HERO SECTION -->
+<section class="hero premium-hero">
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="hero-tag">✳ WELCOME TO GREENARY</span>
+
+            <h1>
+                A Little More<br>
+                <span>Green.</span> A Lot More<br>
+                Life.
+            </h1>
+
+            <p>
+                Bring nature closer to your everyday life.
+                Discover beautiful plants, learn to care for them,
+                and create a peaceful space of your own.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('plants.plants_page') }}"
+                   class="btn btn-primary">
+                    Explore Plants <span>→</span>
+                </a>
+
+                <a href="{{ url_for('main.about') }}"
+                   class="btn btn-outline">
+                    Our Story
+                </a>
+
+            </div>
+
+            <div class="hero-highlights">
+
+                <div>
+                    <strong>01</strong>
+                    <span>Discover</span>
+                </div>
+
+                <div>
+                    <strong>02</strong>
+                    <span>Learn</span>
+                </div>
+
+                <div>
+                    <strong>03</strong>
+                    <span>Grow</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO IMAGE -->
+        <div class="hero-image premium-hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&q=85"
+                alt="Beautiful lush green garden">
+
+
+            <!-- CLICKABLE NATURE CARD -->
+            <a href="{{ url_for('plants.plant_care_page') }}"
+               class="hero-floating-card"
+               aria-label="Go to Plant Care page">
+
+                <span>✿ A GREENER LIFESTYLE</span>
+
+                <h3>
+                    Let nature<br>
+                    inspire you.
+                </h3>
+
+                <p>
+                    Grow happiness, one plant at a time.
+                </p>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-bottom-text">
+        GROW NATURALLY · LIVE BEAUTIFULLY
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="home-intro section-padding">
+
+    <div class="container">
+
+        <div class="intro-top">
+
+            <div class="section-heading">
+
+                <span>THE BEAUTY OF GROWING</span>
+
+                <h2>
+                    Make Room for<br>
+                    <em>Something Beautiful.</em>
+                </h2>
+
+            </div>
+
+            <p class="intro-description">
+                Every plant has a story. Every little seed has a
+                possibility. Greenary helps you understand the joy
+                of gardening and make your surroundings greener.
+            </p>
+
+        </div>
+
+
+        <div class="intro-features">
+
+            <div>
+
+                <span class="feature-number">01 / DISCOVER</span>
+
+                <h3>Find Your Green</h3>
+
+                <p>
+                    Explore plants that bring life and beauty into your space.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <span class="feature-number">02 / LEARN</span>
+
+                <h3>Care With Love</h3>
+
+                <p>
+                    Learn the right way to water, nourish and care for plants.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <span class="feature-number">03 / GROW</span>
+
+                <h3>Watch It Bloom</h3>
+
+                <p>
+                    Create your own green corner and enjoy every new leaf.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+<section class="home-services section-padding">
+
+    <div class="container">
+
+        <div class="services-heading">
+
+            <div class="section-heading">
+
+                <span>EXPLORE OUR WORLD</span>
+
+                <h2>
+                    Everything Begins<br>
+                    <em>With a Little Green.</em>
+                </h2>
+
+            </div>
+
+            <p>
+                From finding your favourite plants to learning
+                how to care for them, your gardening journey
+                starts right here.
+            </p>
+
+        </div>
+
+
+        <div class="service-grid">
+
+            <!-- EXPLORE PLANTS -->
+            <div class="service-card">
+
+                <div class="service-card-top">
+                    <span>01</span>
+                    <span class="service-icon">🌿</span>
+                </div>
+
+                <h3>Explore Plants</h3>
+
+                <p>
+                    Discover beautiful indoor and outdoor plants
+                    for every corner of your home.
+                </p>
+
+                <a href="{{ url_for('plants.plants_page') }}">
+                    Discover Plants →
+                </a>
+
+            </div>
+
+
+            <!-- PLANT CARE -->
+            <div class="service-card">
+
+                <div class="service-card-top">
+                    <span>02</span>
+                    <span class="service-icon">🪴</span>
+                </div>
+
+                <h3>Plant Care</h3>
+
+                <p>
+                    Understand sunlight, watering, soil and
+                    everything your plants need.
+                </p>
+
+                <a href="{{ url_for('plants.plant_care_page') }}">
+                    Learn Plant Care →
+                </a>
+
+            </div>
+
+
+            <!-- DISEASE DETECTION -->
+            <div class="service-card">
+
+                <div class="service-card-top">
+                    <span>03</span>
+                    <span class="service-icon">🔍</span>
+                </div>
+
+                <h3>Disease Detection</h3>
+
+                <p>
+                    Explore our plant disease detection feature
+                    and learn about plant health.
+                </p>
+
+                <a href="{{ url_for('disease.disease_detection_page') }}">
+                    Explore Detection →
+                </a>
+
+            </div>
+
+
+            <!-- GARDEN SHOP -->
+            <div class="service-card">
+
+                <div class="service-card-top">
+                    <span>04</span>
+                    <span class="service-icon">🛍️</span>
+                </div>
+
+                <h3>Garden Shop</h3>
+
+                <p>
+                    Browse gardening products and accessories
+                    for your growing space.
+                </p>
+
+                <a href="{{ url_for('shop.shop_page') }}">
+                    Visit Garden Shop →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- QUOTE SECTION -->
+<section class="home-quote premium-quote">
+
+    <div class="container">
+
+        <span class="quote-label">
+            A THOUGHT TO GROW BY
+        </span>
+
+        <div class="quote-decoration">“</div>
+
+        <h2>
+            To plant a garden is<br>
+            to believe in tomorrow.
+        </h2>
+
+        <p>
+            GROW NATURALLY. LIVE BEAUTIFULLY.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="home-cta section-padding">
+
+    <div class="container cta-content">
+
+        <div>
+
+            <span>YOUR GREEN JOURNEY STARTS HERE</span>
+
+            <h2>
+                Let's Make Life<br>
+                a Little Greener.
+            </h2>
+
+            <p>
+                Find your favourite plants, learn something new
+                and bring a little more nature into your life.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('plants.plants_page') }}"
+           class="btn btn-primary">
+            Start Your Journey →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

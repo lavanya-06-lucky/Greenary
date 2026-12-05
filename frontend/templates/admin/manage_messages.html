@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Messages | Greenary Admin{% endblock %}
+
+{% block content %}
+
+<section class="admin-section">
+
+    <div class="container">
+
+        <div class="admin-heading">
+
+            <div>
+                <span class="section-tag">CUSTOMER SUPPORT</span>
+                <h1>Manage Messages</h1>
+                <p>View and manage messages received from website visitors.</p>
+            </div>
+
+            <a href="{{ url_for('admin.dashboard') }}"
+               class="btn btn-outline">
+                ← Dashboard
+            </a>
+
+        </div>
+
+
+        <div class="admin-management-card">
+
+            <div class="admin-management-header">
+
+                <div>
+                    <h2>Customer Messages</h2>
+                    <p>Messages submitted through the Contact Us page.</p>
+                </div>
+
+            </div>
+
+
+            {% if messages %}
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-management-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Message</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for message in messages %}
+
+                        <tr>
+
+                            <td>#{{ message.id }}</td>
+
+                            <td>{{ message.name }}</td>
+
+                            <td>{{ message.email }}</td>
+
+                            <td>{{ message.subject }}</td>
+
+                            <td>
+                                {{ message.created_at.strftime('%d %b %Y') }}
+                            </td>
+
+                            <td>
+                                <div class="admin-message-text">
+                                    {{ message.message }}
+                                </div>
+                            </td>
+
+                            <td>
+
+                                <form method="POST"
+                                      action="{{ url_for('admin.delete_message', message_id=message.id) }}"
+                                      onsubmit="return confirm('Are you sure you want to delete this message?');">
+
+                                    <button type="submit"
+                                            class="admin-delete-btn">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-orders">
+
+                <div class="empty-icon">✉️</div>
+
+                <h3>No Messages Found</h3>
+
+                <p>Customer messages will appear here when someone contacts Greenary.</p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

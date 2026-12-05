@@ -1,0 +1,164 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Plant | Greenary Admin{% endblock %}
+
+{% block content %}
+
+<section class="admin-section">
+    <div class="container">
+
+        <div class="admin-heading">
+            <div>
+                <span class="section-tag">PLANT MANAGEMENT</span>
+                <h1>Add New Plant</h1>
+                <p>Add a new plant to the Greenary catalogue.</p>
+            </div>
+
+            <a href="{{ url_for('admin.manage_plants') }}"
+               class="btn btn-outline">
+                ← Back to Plants
+            </a>
+        </div>
+
+
+        <div class="admin-form-card">
+
+            <div class="admin-form-title">
+                <span>🪴</span>
+                <div>
+                    <h2>Plant Information</h2>
+                    <p>Enter the plant details below.</p>
+                </div>
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('admin.add_plant') }}"
+                  enctype="multipart/form-data"
+                  class="admin-data-form">
+
+                <div class="admin-form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Plant Name *</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Example: Money Plant"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Indoor">Indoor</option>
+                            <option value="Outdoor">Outdoor</option>
+                            <option value="Flowering">Flowering</option>
+                            <option value="Succulents">Succulents</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sunlight">Sunlight Requirement</label>
+                        <select id="sunlight" name="sunlight">
+                            <option value="">Select Sunlight</option>
+                            <option value="Low">Low Light</option>
+                            <option value="Indirect">Indirect Sunlight</option>
+                            <option value="Partial">Partial Sunlight</option>
+                            <option value="Full">Full Sunlight</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="watering">Watering Requirement</label>
+                        <select id="watering" name="watering">
+                            <option value="">Select Watering</option>
+                            <option value="Daily">Daily</option>
+                            <option value="Twice a week">Twice a Week</option>
+                            <option value="Weekly">Weekly</option>
+                            <option value="When soil is dry">When Soil Is Dry</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="soil_type">Soil Type</label>
+                        <input
+                            type="text"
+                            id="soil_type"
+                            name="soil_type"
+                            placeholder="Example: Well-drained soil"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="temperature">Temperature</label>
+                        <input
+                            type="text"
+                            id="temperature"
+                            name="temperature"
+                            placeholder="Example: 18°C - 30°C"
+                        >
+                    </div>
+
+                    <div class="form-group admin-full-width">
+                        <label for="description">Plant Description *</label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="5"
+                            placeholder="Write about this plant..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group admin-full-width">
+                        <label for="care_instructions">Care Instructions</label>
+                        <textarea
+                            id="care_instructions"
+                            name="care_instructions"
+                            rows="4"
+                            placeholder="Enter additional plant care instructions..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group admin-full-width">
+                        <label for="image">Plant Image</label>
+                        <input
+                            type="file"
+                            id="image"
+                            name="image"
+                            accept=".jpg,.jpeg,.png,.webp"
+                        >
+                        <small class="admin-input-help">
+                            Allowed formats: JPG, JPEG, PNG and WEBP.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="admin-form-actions">
+
+                    <a href="{{ url_for('admin.manage_plants') }}"
+                       class="btn btn-outline">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Plant
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

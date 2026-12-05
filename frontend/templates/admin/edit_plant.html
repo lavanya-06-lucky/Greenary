@@ -1,0 +1,254 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Plant | Greenary Admin{% endblock %}
+
+{% block content %}
+
+<section class="admin-section">
+
+    <div class="container">
+
+        <div class="admin-heading">
+            <div>
+                <span class="section-tag">PLANT MANAGEMENT</span>
+                <h1>Edit Plant</h1>
+                <p>Update the existing plant information.</p>
+            </div>
+
+            <a href="{{ url_for('admin.manage_plants') }}"
+               class="btn btn-outline">
+                ← Back to Plants
+            </a>
+        </div>
+
+
+        <div class="admin-form-card">
+
+            <div class="admin-form-title">
+                <span>✏️</span>
+                <div>
+                    <h2>Update Plant Information</h2>
+                    <p>Modify the details and save your changes.</p>
+                </div>
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('admin.edit_plant', plant_id=plant.id) }}"
+                  enctype="multipart/form-data"
+                  class="admin-data-form">
+
+                <div class="admin-form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Plant Name *</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value="{{ plant.name }}"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+
+                        <select id="category" name="category" required>
+
+                            <option value="Indoor"
+                                {% if plant.category == 'Indoor' %}selected{% endif %}>
+                                Indoor
+                            </option>
+
+                            <option value="Outdoor"
+                                {% if plant.category == 'Outdoor' %}selected{% endif %}>
+                                Outdoor
+                            </option>
+
+                            <option value="Flowering"
+                                {% if plant.category == 'Flowering' %}selected{% endif %}>
+                                Flowering
+                            </option>
+
+                            <option value="Succulents"
+                                {% if plant.category == 'Succulents' %}selected{% endif %}>
+                                Succulents
+                            </option>
+
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="sunlight">Sunlight Requirement</label>
+
+                        <select id="sunlight" name="sunlight">
+
+                            <option value="">Select Sunlight</option>
+
+                            <option value="Low"
+                                {% if plant.sunlight == 'Low' %}selected{% endif %}>
+                                Low Light
+                            </option>
+
+                            <option value="Indirect"
+                                {% if plant.sunlight == 'Indirect' %}selected{% endif %}>
+                                Indirect Sunlight
+                            </option>
+
+                            <option value="Partial"
+                                {% if plant.sunlight == 'Partial' %}selected{% endif %}>
+                                Partial Sunlight
+                            </option>
+
+                            <option value="Full"
+                                {% if plant.sunlight == 'Full' %}selected{% endif %}>
+                                Full Sunlight
+                            </option>
+
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="watering">Watering Requirement</label>
+
+                        <select id="watering" name="watering">
+
+                            <option value="">Select Watering</option>
+
+                            <option value="Daily"
+                                {% if plant.watering == 'Daily' %}selected{% endif %}>
+                                Daily
+                            </option>
+
+                            <option value="Twice a week"
+                                {% if plant.watering == 'Twice a week' %}selected{% endif %}>
+                                Twice a Week
+                            </option>
+
+                            <option value="Weekly"
+                                {% if plant.watering == 'Weekly' %}selected{% endif %}>
+                                Weekly
+                            </option>
+
+                            <option value="When soil is dry"
+                                {% if plant.watering == 'When soil is dry' %}selected{% endif %}>
+                                When Soil Is Dry
+                            </option>
+
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="soil_type">Soil Type</label>
+                        <input
+                            type="text"
+                            id="soil_type"
+                            name="soil_type"
+                            value="{{ plant.soil_type or '' }}"
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="temperature">Temperature</label>
+                        <input
+                            type="text"
+                            id="temperature"
+                            name="temperature"
+                            value="{{ plant.temperature or '' }}"
+                        >
+                    </div>
+
+
+                    <div class="form-group admin-full-width">
+                        <label for="description">Plant Description *</label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="5"
+                            required
+                        >{{ plant.description }}</textarea>
+                    </div>
+
+
+                    <div class="form-group admin-full-width">
+                        <label for="care_instructions">Care Instructions</label>
+
+                        <textarea
+                            id="care_instructions"
+                            name="care_instructions"
+                            rows="4"
+                        >{{ plant.care_instructions or '' }}</textarea>
+                    </div>
+
+
+                    <div class="form-group admin-full-width">
+
+                        <label>Current Plant Image</label>
+
+                        {% if plant.image %}
+
+                        <div class="admin-current-image">
+                            <img
+                                src="{{ url_for('static', filename='images/' + plant.image) }}"
+                                alt="{{ plant.name }}"
+                            >
+                            <span>{{ plant.image }}</span>
+                        </div>
+
+                        {% else %}
+
+                        <p class="admin-no-image">
+                            No image uploaded for this plant.
+                        </p>
+
+                        {% endif %}
+
+                        <label for="image">Upload New Image</label>
+
+                        <input
+                            type="file"
+                            id="image"
+                            name="image"
+                            accept=".jpg,.jpeg,.png,.webp"
+                        >
+
+                        <small class="admin-input-help">
+                            Leave empty to keep the current image.
+                            Allowed formats: JPG, JPEG, PNG and WEBP.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="admin-form-actions">
+
+                    <a href="{{ url_for('admin.manage_plants') }}"
+                       class="btn btn-outline">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Update Plant
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
